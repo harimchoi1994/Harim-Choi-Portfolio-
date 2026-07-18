@@ -1,20 +1,5 @@
 const projects = [
     {
-        name: "BYU-I Professor Finder",
-        category: "backend",
-        description:
-            "A campus application for finding professors, offices, office hours, departments, and buildings.",
-        technologies: [
-            "Node.js",
-            "Express",
-            "PostgreSQL",
-            "ArcGIS"
-        ],
-        image: "Backend/images/professor-finder.webp",
-        page: "Backend/professor-finder.html",
-        order: 1
-    },
-    {
         name: "Road Sign Classification",
         category: "data",
         description:
@@ -25,9 +10,9 @@ const projects = [
             "Keras",
             "CNN"
         ],
-        image: "Data-ml/images/road-sign.webp",
+        image: "Data-ml/images/road sign.png",
         page: "Data-ml/road-sign.html",
-        order: 2
+        order: 1
     },
     {
         name: "Bike Rental Prediction",
@@ -40,9 +25,9 @@ const projects = [
             "TensorFlow",
             "Matplotlib"
         ],
-        image: "Data-ml/images/bike-rental.webp",
+        image: "Data-ml/images/bike reaction.png",
         page: "Data-ml/bike-rental.html",
-        order: 3
+        order: 2
     },
     {
         name: "C# Playlist Application",
@@ -55,9 +40,9 @@ const projects = [
             "NUnit",
             "Data Structures"
         ],
-        image: "Software/images/playlist.webp",
+        image: "Software/images/playlist.png",
         page: "Software/playlist.html",
-        order: 4
+        order: 3
     },
     {
         name: "C++ To-Do List",
@@ -69,9 +54,9 @@ const projects = [
             "Vector",
             "File I/O"
         ],
-        image: "Software/images/todo-list.webp",
+        image: "Software/images/to do list.png",
         page: "Software/todo-list.html",
-        order: 5
+        order: 4
     },
     {
         name: "Cloud Reaction Game",
@@ -83,20 +68,13 @@ const projects = [
             "Firebase",
             "Firestore"
         ],
-        image: "Cloud/images/reaction-game.webp",
+        image: "Cloud/images/reaction game.png",
         page: "Cloud/reaction-game.html",
-        order: 6
+        order: 5
     }
 ];
 
 const categories = [
-    {
-        value: "backend",
-        label: "Backend Development",
-        shortLabel: "Backend",
-        description:
-            "Server, database, API, and deployment projects."
-    },
     {
         value: "data",
         label: "Data and Machine Learning",
@@ -120,19 +98,31 @@ const categories = [
     }
 ];
 
-const projectContainer = document.querySelector("#project-container");
-const searchInput = document.querySelector("#project-search");
-const categoryFilter = document.querySelector("#category-filter");
-const sortSelect = document.querySelector("#project-sort");
-const projectCount = document.querySelector("#project-count");
-const noResults = document.querySelector("#no-results");
+const projectContainer =
+    document.querySelector("#project-container");
+
+const searchInput =
+    document.querySelector("#project-search");
+
+const categoryFilter =
+    document.querySelector("#category-filter");
+
+const sortSelect =
+    document.querySelector("#project-sort");
+
+const projectCount =
+    document.querySelector("#project-count");
+
+const noResults =
+    document.querySelector("#no-results");
 
 function createProjectCard(project) {
     const category = categories.find(function (item) {
         return item.value === project.category;
     });
 
-    const technologyText = project.technologies.join(" · ");
+    const technologyText =
+        project.technologies.join(" · ");
 
     return `
         <article class="project-card">
@@ -172,7 +162,10 @@ function getCategoryOrder() {
     const categoryList = [...categories];
 
     if (sortSelect.value === "category") {
-        categoryList.sort(function (firstCategory, secondCategory) {
+        categoryList.sort(function (
+            firstCategory,
+            secondCategory
+        ) {
             return firstCategory.label.localeCompare(
                 secondCategory.label
             );
@@ -186,14 +179,21 @@ function sortProjectList(projectList) {
     const sortedProjects = [...projectList];
 
     if (sortSelect.value === "name") {
-        sortedProjects.sort(function (firstProject, secondProject) {
+        sortedProjects.sort(function (
+            firstProject,
+            secondProject
+        ) {
             return firstProject.name.localeCompare(
                 secondProject.name
             );
         });
     } else {
-        sortedProjects.sort(function (firstProject, secondProject) {
-            return firstProject.order - secondProject.order;
+        sortedProjects.sort(function (
+            firstProject,
+            secondProject
+        ) {
+            return firstProject.order -
+                secondProject.order;
         });
     }
 
@@ -206,15 +206,19 @@ function renderProjects(projectList) {
     const categoryList = getCategoryOrder();
 
     categoryList.forEach(function (category) {
-        let categoryProjects = projectList.filter(function (project) {
-            return project.category === category.value;
-        });
+        let categoryProjects =
+            projectList.filter(function (project) {
+                return (
+                    project.category === category.value
+                );
+            });
 
         if (categoryProjects.length === 0) {
             return;
         }
 
-        categoryProjects = sortProjectList(categoryProjects);
+        categoryProjects =
+            sortProjectList(categoryProjects);
 
         const cardHTML = categoryProjects
             .map(function (project) {
@@ -222,7 +226,8 @@ function renderProjects(projectList) {
             })
             .join("");
 
-        const categorySection = document.createElement("section");
+        const categorySection =
+            document.createElement("section");
 
         categorySection.classList.add(
             "project-category-section"
@@ -239,7 +244,9 @@ function renderProjects(projectList) {
             </div>
         `;
 
-        projectContainer.appendChild(categorySection);
+        projectContainer.appendChild(
+            categorySection
+        );
     });
 
     updateProjectCount(projectList.length);
@@ -260,9 +267,16 @@ function updateProjectCount(numberOfProjects) {
     }
 }
 
-function projectMatchesSearch(project, searchText) {
-    const name = project.name.toLowerCase();
-    const description = project.description.toLowerCase();
+function projectMatchesSearch(
+    project,
+    searchText
+) {
+    const name =
+        project.name.toLowerCase();
+
+    const description =
+        project.description.toLowerCase();
+
     const technologies = project.technologies
         .join(" ")
         .toLowerCase();
@@ -279,26 +293,36 @@ function filterProjects() {
         .trim()
         .toLowerCase();
 
-    const selectedCategory = categoryFilter.value;
+    const selectedCategory =
+        categoryFilter.value;
 
-    const filteredProjects = projects.filter(function (project) {
-        const matchesSearch = projectMatchesSearch(
-            project,
-            searchText
-        );
+    const filteredProjects =
+        projects.filter(function (project) {
+            const matchesSearch =
+                projectMatchesSearch(
+                    project,
+                    searchText
+                );
 
-        const matchesCategory =
-            selectedCategory === "all" ||
-            project.category === selectedCategory;
+            const matchesCategory =
+                selectedCategory === "all" ||
+                project.category ===
+                    selectedCategory;
 
-        return matchesSearch && matchesCategory;
-    });
+            return (
+                matchesSearch &&
+                matchesCategory
+            );
+        });
 
     renderProjects(filteredProjects);
 }
 
 function addProjectEvents() {
-    searchInput.addEventListener("input", filterProjects);
+    searchInput.addEventListener(
+        "input",
+        filterProjects
+    );
 
     categoryFilter.addEventListener(
         "change",
