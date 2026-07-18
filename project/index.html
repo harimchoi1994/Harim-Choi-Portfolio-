@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Programming projects created by Harim Choi."
+    >
+
+    <title>Projects | Harim Choi</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <script src="project.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="../index.html" class="logo">
+                Harim Choi
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="../index.html">Home</a>
+                <a href="index.html">Projects</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-heading">
+            <h1>My Projects</h1>
+
+            <p>
+                Browse my projects by category or search by project
+                name and technology.
+            </p>
+        </section>
+
+        <section class="section projects-section">
+            <div class="project-controls">
+                <div>
+                    <label for="project-search">
+                        Search Projects
+                    </label>
+
+                    <input
+                        id="project-search"
+                        type="search"
+                        placeholder="Search by name or technology"
+                    >
+                </div>
+
+                <div>
+                    <label for="category-filter">
+                        Category
+                    </label>
+
+                    <select id="category-filter">
+                        <option value="all">All</option>
+                        <option value="data">Data / ML</option>
+                        <option value="software">Software</option>
+                        <option value="cloud">Cloud</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="project-sort">
+                        Sort
+                    </label>
+
+                    <select id="project-sort">
+                        <option value="default">Default</option>
+                        <option value="name">Project Name</option>
+                        <option value="category">Category</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="project-count">5 projects</p>
+
+            <div id="project-container">
+                <section
+                    class="project-category-section"
+                    data-category-section="data"
+                    data-category-name="Data and Machine Learning"
+                    data-order="1"
+                >
+                    <div class="category-heading">
+                        <h2>Data and Machine Learning</h2>
+
+                        <p>
+                            Prediction, image classification, and model
+                            evaluation projects.
+                        </p>
+                    </div>
+
+                    <div class="project-grid">
+                        <article
+                            class="project-card"
+                            data-category="data"
+                            data-name="Road Sign Classification"
+                            data-order="1"
+                        >
+                            <img
+                                class="project-image"
+                                src="Data-ml/images/road sign.png"
+                                alt="Road Sign Classification project"
+                            >
+
+                            <div class="project-content">
+                                <p class="project-category">
+                                    Data / ML
+                                </p>
+
+                                <h3>Road Sign Classification</h3>
+
+                                <p>
+                                    A convolutional neural network project
+                                    for classifying traffic sign images.
+                                </p>
+
+                                <p class="project-skills">
+                                    Python · TensorFlow · Keras · CNN
+                                </p>
+
+                                <a
+                                    href="Data-ml/road-sign.html"
+                                    class="project-button"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </article>
+
+                        <article
+                            class="project-card"
+                            data-category="data"
+                            data-name="Bike Rental Prediction"
+                            data-order="2"
+                        >
+                            <img
+                                class="project-image"
+                                src="Data-ml/images/bike reaction.png"
+                                alt="Bike Rental Prediction project"
+                            >
+
+                            <div class="project-content">
+                                <p class="project-category">
+                                    Data / ML
+                                </p>
+
+                                <h3>Bike Rental Prediction</h3>
+
+                                <p>
+                                    A neural network regression project
+                                    that predicts bike rental demand.
+                                </p>
+
+                                <p class="project-skills">
+                                    Python · Pandas · TensorFlow · Matplotlib
+                                </p>
+
+                                <a
+                                    href="Data-ml/bike-rental.html"
+                                    class="project-button"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section
+                    class="project-category-section"
+                    data-category-section="software"
+                    data-category-name="Software Development"
+                    data-order="2"
+                >
+                    <div class="category-heading">
+                        <h2>Software Development</h2>
+
+                        <p>
+                            Console applications, data structures, and
+                            file management projects.
+                        </p>
+                    </div>
+
+                    <div class="project-grid">
+                        <article
+                            class="project-card"
+                            data-category="software"
+                            data-name="C Sharp Playlist Application"
+                            data-order="1"
+                        >
+                            <img
+                                class="project-image"
+                                src="Software/images/playlist.png"
+                                alt="C Sharp Playlist project"
+                            >
+
+                            <div class="project-content">
+                                <p class="project-category">
+                                    Software
+                                </p>
+
+                                <h3>C# Playlist Application</h3>
+
+                                <p>
+                                    A playlist program using List and
+                                    LinkedList data structures.
+                                </p>
+
+                                <p class="project-skills">
+                                    C# · .NET · NUnit · Data Structures
+                                </p>
+
+                                <a
+                                    href="Software/playlist.html"
+                                    class="project-button"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </article>
+
+                        <article
+                            class="project-card"
+                            data-category="software"
+                            data-name="C Plus Plus To-Do List"
+                            data-order="2"
+                        >
+                            <img
+                                class="project-image"
+                                src="Software/images/to do list.png"
+                                alt="C Plus Plus To-Do List project"
+                            >
+
+                            <div class="project-content">
+                                <p class="project-category">
+                                    Software
+                                </p>
+
+                                <h3>C++ To-Do List</h3>
+
+                                <p>
+                                    A console task manager that saves and
+                                    loads tasks using file input and output.
+                                </p>
+
+                                <p class="project-skills">
+                                    C++ · Vector · File I/O
+                                </p>
+
+                                <a
+                                    href="Software/todo-list.html"
+                                    class="project-button"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section
+                    class="project-category-section"
+                    data-category-section="cloud"
+                    data-category-name="Cloud Development"
+                    data-order="3"
+                >
+                    <div class="category-heading">
+                        <h2>Cloud Development</h2>
+
+                        <p>
+                            Applications connected to remote cloud
+                            database services.
+                        </p>
+                    </div>
+
+                    <div class="project-grid">
+                        <article
+                            class="project-card"
+                            data-category="cloud"
+                            data-name="Cloud Reaction Game"
+                            data-order="1"
+                        >
+                            <img
+                                class="project-image"
+                                src="Cloud/images/reaction game.png"
+                                alt="Cloud Reaction Game project"
+                            >
+
+                            <div class="project-content">
+                                <p class="project-category">
+                                    Cloud
+                                </p>
+
+                                <h3>Cloud Reaction Game</h3>
+
+                                <p>
+                                    A Python reaction game that stores
+                                    player scores in Firebase Firestore.
+                                </p>
+
+                                <p class="project-skills">
+                                    Python · Firebase · Firestore
+                                </p>
+
+                                <a
+                                    href="Cloud/reaction-game.html"
+                                    class="project-button"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <p id="no-results" class="no-results" hidden>
+                No projects were found.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Harim Choi</p>
+        <a href="../index.html">Home</a>
+    </footer>
+</body>
+</html>
